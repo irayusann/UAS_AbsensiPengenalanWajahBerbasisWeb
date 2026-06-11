@@ -1,0 +1,50 @@
+# Dokumentasi dan Proposal (Exclude)
+*.docx
+*.pptx
+*.pdf
+proposal-*.md
+Skripsi*.docx
+Web ShutterStore*.pptx
+
+# Python Environment
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+composer.lock
+package-lock.json
+
+# Logs
+*.log
+error_log
+access_log
+
+# Uploads (optional - exclude sensitive files)
+uploads/
+
+# Temporary files
+*.tmp
+*_temp.*
+.env.local
+nul
+
+# Database backups (keep schema, exclude data)
+*.sql.backup
+
+# System files
+.git/

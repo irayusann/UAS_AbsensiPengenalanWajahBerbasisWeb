@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Absensi Pengenalan Wajah</title>
+  <meta name="description" content="Prototipe sistem absensi pengenalan wajah dengan mode Super Admin dan Karyawan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient--one"></div>
+  <div class="ambient ambient--two"></div>
+
+  <main class="app-shell">
+    <section class="screen screen--active" data-screen="login">
+      <div class="login-layout card">
+        <div class="login-branding">
+          <div class="logo-mark">FR</div>
+          <h1>Selamat Datang</h1>
+          <p>Masuk ke sistem absensi untuk beranda, menu pemindaian, riwayat absensi, dan profil.</p>
+          <ul class="login-points">
+            <li>Pengenalan wajah real time</li>
+            <li>Mode: Super Admin dan Karyawan</li>
+            <li>Pantau dan riwayat kehadiran</li>
+          </ul>
+        </div>
+
+        <form class="login-form" data-login-form>
+          <label>
+            Email
+            <input type="email" required autocomplete="username" />
+          </label>
+          <label>
+            Password
+            <input type="password" required placeholder="Masukkan password" autocomplete="current-password" />
+          </label>
+          <p class="muted" style="font-size: 0.85rem; margin: 0;">Gunakan akun yang telah terdaftar.</p>
+          <button class="btn btn--primary" type="submit">Masuk</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="app">
+      <header class="topbar card">
+        <button class="menu-toggle" type="button" aria-label="Buka menu" data-menu-toggle>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="topbar-brand">
+          <div class="logo-mark logo-mark--small">FR</div>
+          <div>
+            <strong>Sistem Absensi</strong>
+            <span>Pengenalan Wajah</span>
+          </div>
+        </div>
+
+        <nav class="nav" data-nav>
+          <button class="nav-link is-active" data-view-target="dashboard" type="button">Beranda</button>
+          <button class="nav-link" data-view-target="recognition" type="button">Absensi Pemindaian</button>
+          <button class="nav-link" data-view-target="riwayat" type="button">Riwayat Absensi</button>
+          <button class="nav-link" data-view-target="profil" type="button">Profil</button>
+          <div class="nav-mobile-tools">
+            <div class="role-switch role-switch--mobile" data-role-switch>
+              <button class="role-btn is-active" data-role-set="superadmin" type="button">Super Admin</button>
+              <button class="role-btn" data-role-set="karyawan" type="button">Karyawan</button>
+            </div>
+          </div>
+          <button class="nav-link nav-link--mobile-only nav-link--logout" data-logout-open type="button">Keluar</button>
+        </nav>
+
+        <div class="nav-backdrop" data-nav-backdrop></div>
+
+        <div class="topbar-tools">
+          <div class="role-switch" data-role-switch>
+            <button class="role-btn is-active" data-role-set="superadmin" type="button">Super Admin</button>
+            <button class="role-btn" data-role-set="karyawan" type="button">Karyawan</button>
+          </div>
+          <button class="icon-btn topbar-logout" data-logout-open type="button">Keluar</button>
+        </div>
+      </header>
+
+      <div class="view screen-view is-active" data-view="dashboard">
+        <section class="welcome card">
+          <div>
+            <p class="muted" data-welcome-date>-</p>
+            <h2>Selamat Datang, <span data-role-name>Super Admin</span>!</h2>
+            <p class="muted">Mode aktif: <strong data-role-name-inline>Super Admin</strong>. Kelola absensi sesuai hak akses pengguna.</p>
+          </div>
+          <span class="pill">✓ Server Aktif</span>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat card stat--rose" data-role-only="superadmin">
+            <div class="stat__head">
+              <span>Total Karyawan</span>
+              <em class="stat__trend stat__trend--flat" data-super-trend-karyawan>0</em>
+            </div>
+            <strong data-super-total-karyawan>0</strong>
+            <small>Total pengguna karyawan</small>
+          </article>
+          <article class="stat card stat--teal" data-role-only="superadmin">
+            <div class="stat__head">
+              <span>Cabang Aktif</span>
+              <em class="stat__trend stat__trend--flat" data-super-trend-cabang>0</em>
+            </div>
+            <strong data-super-cabang-aktif>0</strong>
+            <small>Total divisi terdaftar</small>
+          </article>
+          <article class="stat card stat--ink" data-role-only="superadmin">
+            <div class="stat__head">
+              <span>Absensi Hari Ini</span>
+              <em class="stat__trend stat__trend--flat" data-super-trend-absensi>0</em>
+            </div>
+            <strong data-super-absensi-hari-ini>0</strong>
+            <small>Sudah absen masuk</small>
+          </article>
+          <article class="stat card stat--warn" data-role-only="superadmin">
+            <div class="stat__head">
+              <span>Perlu Approval</span>
+              <em class="stat__trend stat__trend--warn" data-super-trend-approval>0</em>
+            </div>
+            <strong data-super-perlu-approval>0</strong>
+            <small>Izin / koreksi</small>
+          </article>
+
+          <article class="stat card stat--teal" data-role-only="karyawan">
+            <div class="stat__head">
+              <span>Status Hari Ini</span>
+              <em class="stat__trend stat__trend--flat" data-karyawan-status-trend>Belum absen</em>
+            </div>
+            <strong data-karyawan-status>Belum Absen</strong>
+            <small data-karyawan-status-note>Silakan lakukan absensi</small>
+          </article>
+          <article class="stat card stat--ink" data-role-only="karyawan">
+            <div class="stat__head">
+              <span>Jam Masuk</span>
+              <em class="stat__trend stat__trend--flat" data-karyawan-checkin-trend>Belum</em>
+            </div>
+            <strong data-karyawan-checkin>-</strong>
+            <small>Waktu absen masuk</small>
+          </article>
+          <article class="stat card stat--rose" data-role-only="karyawan">
+            <div class="stat__head">
+              <span>Jam Pulang</span>
+              <em class="stat__trend stat__trend--warn" data-karyawan-checkout-trend>Belum</em>
+            </div>
+            <strong data-karyawan-checkout>-</strong>
+            <small>Waktu absen pulang</small>
+          </article>
+          <article class="stat card stat--teal" data-role-only="karyawan">
+            <div class="stat__head">
+              <span>Kehadiran Bulan Ini</span>
+              <em class="stat__trend stat__trend--flat" data-karyawan-bulan-trend>0%</em>
+            </div>
+            <strong data-karyawan-bulan>0%</strong>
+            <small data-karyawan-bulan-note>0 hari hadir</small>
+          </article>
+        </section>
+
+        <section class="quick-menu card">
+          <h3>Menu Cepat</h3>
+          <div class="quick-menu-grid">
+            <button type="button" data-view-target="recognition">
+              <span class="quick-menu-grid__title">Buka Absensi Pemindaian</span>
+              <span class="quick-menu-grid__desc">Scan masuk dan pulang</span>
+            </button>
+            <button type="button" data-view-target="riwayat">
+              <span class="quick-menu-grid__title">Lihat Riwayat Absensi</span>
+              <span class="quick-menu-grid__desc">Cek data harian dan bulanan</span>
+            </button>
+            <button type="button" data-view-target="profil">
+              <span class="quick-menu-grid__title">Kelola Profil Saya</span>
+              <span class="quick-menu-grid__desc">Perbarui data akun pengguna</span>
+            </button>
+            <button type="button" data-logout-open>
+              <span class="quick-menu-grid__title">Keluar Sistem</span>
+              <span class="quick-menu-grid__desc">Akhiri sesi aplikasi saat ini</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="role-panels">
+          <article class="card role-panel" data-role-only="superadmin">
+            <h3>Panel Pantau Super Admin</h3>
+            <p class="muted">Pantau kehadiran seluruh unit kerja secara realtime.</p>
+            <div class="table-scroll role-table">
+              <table data-division-table>
+                <thead>
+                  <tr>
+                    <th>Divisi</th>
+                    <th>Hadir</th>
+                    <th>Terlambat</th>
+                    <th>Izin</th>
+                  </tr>
+                </thead>
+                <tbody data-super-division-body>
+                  <tr><td colspan="4">Belum ada data absensi hari ini</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card role-panel" data-role-only="superadmin">
+            <div class="admin-users-head">
+              <div>
+                <h3>Kelola Pengguna (CRUD)</h3>
+                <p class="muted">Tambah, ubah, dan hapus data pengguna sistem.</p>
+              </div>
+              <button class="btn btn--primary" type="button" data-user-create-open>+ Tambah Pengguna</button>
+            </div>
+            <div class="table-scroll">
+              <table data-user-table>
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Email</th>
+                    <th>Divisi</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody data-user-tbody>
+                  <tr><td colspan="6">Memuat data pengguna...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card role-panel" data-role-only="karyawan">
+            <h3>Ringkasan Aktivitas Karyawan</h3>
+            <p class="muted">Cek status absensi hari ini dan jadwal kerja personal.</p>
+            <ul class="activity-list">
+              <li><strong>08:00</strong> Pindai wajah masuk berhasil</li>
+              <li><strong>12:00</strong> Istirahat tercatat</li>
+              <li><strong>17:00</strong> Menunggu scan pulang</li>
+            </ul>
+          </article>
+        </section>
+      </div>
+
+      <div class="view screen-view" data-view="recognition">
+        <section class="card page-head">
+          <div>
+            <h2>Menu Absensi Pemindaian</h2>
+            <p class="muted">Gunakan kamera untuk absen masuk dan absen pulang dengan verifikasi wajah.</p>
+          </div>
+          <div class="page-head-actions">
+            <span class="pill pill--teal">✓ Kamera Aktif</span>
+            <span class="pill pill--success">✓ AI Wajah Siap</span>
+          </div>
+        </section>
+
+        <section class="recognition-grid">
+          <article class="card recognition-camera recognition-camera--teal">
+            <div class="recognition-header">
+              <h3>Pratinjau Kamera</h3>
+              <span class="recognition-status-badge">Pemindaian Aktif</span>
+            </div>
+            <div class="camera-frame">
+              <video class="camera-video" data-camera-video autoplay muted playsinline></video>
+              <canvas class="camera-canvas is-hidden" data-camera-canvas></canvas>
+              <div class="camera-scan-line"></div>
+              <div class="face-guide"></div>
+              <span class="camera-label">Kamera 01 - Pintu Depan</span>
+            </div>
+            <p class="muted recognition-status-text" data-recognition-status>Wajah terdeteksi. Siap melakukan absensi.</p>
+            <div class="recognition-actions">
+              <button class="btn btn--primary" type="button" data-recognition-action="checkin">✓ Absen Masuk</button>
+              <button class="btn btn--soft" type="button" data-recognition-action="checkout">Absen Pulang</button>
+            </div>
+          </article>
+
+          <article class="card recognition-log recognition-log--premium">
+            <h3>✓ Log Pemindaian Hari Ini</h3>
+            <div class="recognition-proof" data-recognition-proof>
+              <p><strong>Status:</strong> <span data-proof-status>Belum ada absensi hari ini</span></p>
+              <p><strong>Jam Masuk:</strong> <span data-proof-checkin>-</span></p>
+              <p><strong>Jam Pulang:</strong> <span data-proof-checkout>-</span></p>
+              <p><strong>Foto Masuk:</strong> <a href="#" data-proof-checkin-link>Tidak tersedia</a></p>
+              <p><strong>Foto Pulang:</strong> <a href="#" data-proof-checkout-link>Tidak tersedia</a></p>
+            </div>
+            <ul class="recognition-log-list" data-recognition-log>
+              <li class="log-item log-item--success">
+                <span class="log-time">07:58</span>
+                <strong>Wajah dikenali - Admin</strong>
+              </li>
+              <li class="log-item log-item--success">
+                <span class="log-time">08:01</span>
+                <strong>Check-in berhasil</strong>
+              </li>
+              <li class="log-item log-item--info">
+                <span class="log-time">12:00</span>
+                <strong>Status istirahat tercatat</strong>
+              </li>
+            </ul>
+            <div class="recognition-role-note" data-role-only="superadmin">
+              <h4>🔒 Hak Akses Super Admin</h4>
+              <p class="muted">Dapat melihat seluruh log pemindaian semua pengguna dan perangkat.</p>
+            </div>
+            <div class="recognition-role-note" data-role-only="karyawan">
+              <h4>👤 Hak Akses Karyawan</h4>
+              <p class="muted">Hanya melihat log pemindaian milik akun pribadi.</p>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <div class="view screen-view" data-view="riwayat">
+        <section class="card page-head">
+          <div>
+            <h2>Riwayat Absensi</h2>
+            <p class="muted">Rekaman absensi berdasarkan periode kerja.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn--soft" type="button" data-role-only="superadmin" data-export-btn>Ekspor Basis Data Absensi</button>
+            <button class="btn btn--primary" type="button" data-role-only="superadmin" data-attendance-create-open>+ Tambah Absensi</button>
+            <button class="btn btn--soft" type="button" data-history-action="reset">Atur Ulang Tabel</button>
+          </div>
+        </section>
+
+        <section class="stats-grid stats-grid--history">
+          <article class="stat card stat--teal">
+            <div class="stat__head">
+              <span>Total Hadir</span>
+              <em class="stat__trend stat__trend--up">100%</em>
+            </div>
+            <strong data-history-total-hadir>0</strong>
+            <small>Dari periode</small>
+          </article>
+          <article class="stat card stat--ink">
+            <div class="stat__head">
+              <span>Terlambat</span>
+              <em class="stat__trend stat__trend--flat">Stabil</em>
+            </div>
+            <strong data-history-total-terlambat>0</strong>
+            <small>Tepat waktu</small>
+          </article>
+          <article class="stat card stat--rose">
+            <div class="stat__head">
+              <span>Tidak Hadir</span>
+              <em class="stat__trend stat__trend--flat">-</em>
+            </div>
+            <strong data-history-total-alfa>0</strong>
+            <small>Sempurna</small>
+          </article>
+        </section>
+
+        <section class="card filters">
+          <h3>Filter Pencarian</h3>
+          <div class="filters-grid">
+            <label>
+              Bulan
+              <select data-history-month>
+                <option value="">Semua Bulan</option>
+                <option>April 2026</option>
+                <option>Maret 2026</option>
+              </select>
+            </label>
+            <label>
+              Tanggal
+              <input type="date" data-history-date value="" />
+            </label>
+            <label>
+              Status
+              <select data-history-status>
+                <option>Semua Status</option>
+                <option>Hadir</option>
+                <option>Terlambat</option>
+                <option>Izin</option>
+                <option>Alfa</option>
+              </select>
+            </label>
+              <button class="btn btn--primary" type="button" data-history-search>Cari Data</button>
+          </div>
+        </section>
+
+        <section class="card table-wrap" data-history-table-wrap>
+          <h3>Daftar Riwayat Absensi</h3>
+          <div class="table-scroll">
+            <table data-history-table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Tanggal</th>
+                  <th>Hari</th>
+                  <th>Jam Masuk</th>
+                  <th>Jam Pulang</th>
+                  <th>Durasi</th>
+                  <th>Status</th>
+                  <th>Foto Masuk</th>
+                  <th>Foto Pulang</th>
+                  <th data-role-only="superadmin">Nama</th>
+                  <th data-role-only="superadmin">Aksi</th>
+                </tr>
+              </thead>
+              <tbody data-history-tbody>
+                <tr>
+                  <td colspan="11">Memuat data riwayat...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card empty-state is-hidden" data-history-empty>
+          <div class="empty-state__icon">0</div>
+          <h3>Data Absensi Tidak Ditemukan</h3>
+          <p class="muted">Coba ubah filter tanggal atau status untuk menampilkan hasil lain.</p>
+        </section>
+      </div>
+
+      <div class="view screen-view" data-view="profil">
+        <section class="card page-head">
+          <div>
+            <h2>Profil Pengguna</h2>
+            <p class="muted">Kelola informasi akun Anda dengan aman dan terpercaya.</p>
+          </div>
+        </section>
+
+        <section class="profile-grid">
+          <article class="card profile-card profile-card--teal" data-role-only="superadmin">
+            <div class="avatar avatar--rose">SA</div>
+            <h3 data-role-name>Super Admin</h3>
+            <p class="muted" data-profile-email>-</p>
+            <small class="profile-role">Mode Administratif</small>
+            <small>Bergabung sejak Januari 2026</small>
+          </article>
+
+          <article class="card profile-card profile-card--teal" data-role-only="karyawan">
+            <div class="avatar avatar--teal">KY</div>
+            <h3 data-role-name>Karyawan</h3>
+            <p class="muted" data-profile-email>-</p>
+            <small class="profile-role">Mode Standar</small>
+            <small>Bergabung sejak Januari 2026</small>
+          </article>
+
+          <form class="card profile-form profile-form--enhanced" data-profile-form>
+            <div class="form-section">
+              <h3>Informasi Profil</h3>
+              <p class="muted">Perbarui data akun Anda</p>
+            </div>
+            <label class="form-field">
+              <span class="form-label">Nama Lengkap</span>
+              <input type="text" data-profile-name-input />
+            </label>
+            <label class="form-field">
+              <span class="form-label">Email</span>
+              <input type="email" data-profile-email-input />
+            </label>
+            <label class="form-field">
+              <span class="form-label">No. Telepon</span>
+              <input type="tel" data-profile-phone-input placeholder="08xxxxxxxxxx" />
+            </label>
+            <label class="form-field">
+              <span class="form-label">Password Baru</span>
+              <input type="password" data-profile-password-input placeholder="Kosongkan jika tidak ingin mengubah" />
+            </label>
+            <div class="profile-actions">
+              <button class="btn btn--primary" type="button" data-profile-save>✓ Simpan Perubahan</button>
+              <button class="btn btn--soft" type="button" data-profile-cancel>Batal</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="logout-success">
+      <div class="logout-card card">
+        <div class="logout-check">✓</div>
+        <h2>Berhasil Keluar!</h2>
+        <p>Terima kasih telah menggunakan sistem absensi.</p>
+        <button class="btn btn--primary" type="button" data-back-login>Kembali ke Login</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" data-logout-modal>
+    <div class="modal__box card">
+      <h3>Yakin ingin keluar?</h3>
+      <p class="muted">Anda akan keluar dari sistem absensi.</p>
+      <div class="modal__actions">
+        <button class="btn btn--soft" type="button" data-logout-cancel>Batal</button>
+        <button class="btn btn--primary" type="button" data-logout-confirm>Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" data-user-modal>
+    <div class="modal__box card">
+      <h3 data-user-modal-title>Tambah Pengguna</h3>
+      <div class="admin-user-form">
+        <label>
+          Nama
+          <input type="text" data-user-name />
+        </label>
+        <label>
+          Email
+          <input type="email" data-user-email />
+        </label>
+        <label>
+          Password
+          <input type="password" data-user-password placeholder="Wajib saat tambah, opsional saat edit" />
+        </label>
+        <label>
+          No. Telepon
+          <input type="text" data-user-phone />
+        </label>
+        <label>
+          Divisi
+          <input type="text" data-user-division />
+        </label>
+        <label>
+          Role
+          <select data-user-role>
+            <option value="karyawan">Karyawan</option>
+            <option value="superadmin">Super Admin</option>
+          </select>
+        </label>
+        <label>
+          Status
+          <select data-user-status>
+            <option value="active">Aktif</option>
+            <option value="inactive">Nonaktif</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--soft" type="button" data-user-modal-cancel>Batal</button>
+        <button class="btn btn--primary" type="button" data-user-modal-save>Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" data-attendance-modal>
+    <div class="modal__box card">
+      <h3 data-attendance-modal-title>Tambah Riwayat Absensi</h3>
+      <div class="admin-user-form">
+        <label>
+          Pengguna
+          <select data-attendance-user></select>
+        </label>
+        <label>
+          Tanggal
+          <input type="date" data-attendance-date />
+        </label>
+        <label>
+          Jam Masuk
+          <input type="datetime-local" data-attendance-checkin />
+        </label>
+        <label>
+          Jam Pulang
+          <input type="datetime-local" data-attendance-checkout />
+        </label>
+        <label>
+          Status
+          <select data-attendance-status>
+            <option value="hadir">Hadir</option>
+            <option value="terlambat">Terlambat</option>
+            <option value="izin">Izin</option>
+            <option value="alfa">Alfa</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--soft" type="button" data-attendance-modal-cancel>Batal</button>
+        <button class="btn btn--primary" type="button" data-attendance-modal-save>Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" data-toast-stack></div>
+
+  <script src="script.js?v=20260416-0708"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+═══════════════════════════════════════════════════════════════════════════════
+  PANDUAN SINGKAT: APA YANG HARUS DIINSTALL UNTUK RUNNING SISTEM ABSENSI
+═══════════════════════════════════════════════════════════════════════════════
+
+PENTING DIKETAHUI SEBELUM MULAI:
+- Sistem ini adalah aplikasi WEB berbasis browser (bukan desktop application)
+- Butuh web server, database, dan PHP untuk bisa jalan
+- Yang paling mudah: gunakan XAMPP (all-in-one solution)
+
+═══════════════════════════════════════════════════════════════════════════════
+📦 DAFTAR SOFTWARE YANG HARUS DIINSTALL
+═══════════════════════════════════════════════════════════════════════════════
+
+1. XAMPP (WAJIB)
+   ├─ Download: https://www.apachefriends.org/
+   ├─ Pilih: Windows version (.exe)
+   ├─ Versi: 7.4 atau lebih baru
+   ├─ Include: Apache + MySQL + PHP (semua ada dalam 1 paket)
+   ├─ Install ke: C:\xampp (default)
+   └─ Start: Apache & MySQL di XAMPP Control Panel
+
+2. Browser (WAJIB)
+   ├─ Google Chrome (recommended - best support untuk kamera)
+   ├─ Firefox - OK
+   ├─ Edge - OK
+   └─ Harus versi terbaru (support camera/WebRTC)
+
+3. Webcam/Kamera (WAJIB)
+   ├─ Built-in di laptop - OK
+   ├─ External USB camera - OK
+   └─ Minimal HD resolution
+
+4. Git (OPTIONAL)
+   ├─ Hanya jika mau clone dari GitHub
+   ├─ Download: https://git-scm.com/
+   └─ Atau cukup extract file ZIP langsung
+
+═══════════════════════════════════════════════════════════════════════════════
+🔑 LOGIN CREDENTIALS (Username & Password)
+═══════════════════════════════════════════════════════════════════════════════
+
+ADMINISTRATOR:
+├─ Username: root
+├─ Password: (kosong/blank - XAMPP default)
+│
+└─ Atau buat Super Admin baru:
+   ├─ Akses: http://localhost/absensi/setup-admin.php
+   ├─ Isi form dengan username & password pilihan Anda
+   └─ Password minimum 6 karakter
+
+═══════════════════════════════════════════════════════════════════════════════
+⚙️ SETUP FRAMEWORK & DEPENDENCIES
+═══════════════════════════════════════════════════════════════════════════════
+
+FILE STRUKTUR:
+C:\xampp\htdocs\absensi\
+├── api/                    (Backend PHP API)
+├── assets/                 (CSS, Gambar)
+├── config/
+│   └── db.php             (Database configuration)
+├── scripts/               (Python/utility scripts)
+├── uploads/               (Folder simpan foto absensi)
+├── index.html             (Frontend homepage)
+├── script.js              (JavaScript untuk camera)
+├── styles.css             (Styling)
+└── absensi_db.sql         (Database schema)
+
+DATABASE CONFIGURATION (config/db.php):
+├─ Host: localhost
+├─ Username: root
+├─ Password: (kosong)
+├─ Database: absensi_system
+└─ Port: 3306 (default MySQL)
+
+═══════════════════════════════════════════════════════════════════════════════
+🚀 LANGKAH-LANGKAH MENJALANKAN (QUICK START)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. INSTALL XAMPP
+   └─ Download, install, jalankan
+
+2. START SERVER
+   └─ Buka XAMPP Control Panel → Start Apache & MySQL (harus hijau)
+
+3. EXTRACT SISTEM
+   └─ Extract ZIP ke: C:\xampp\htdocs\absensi\
+
+4. SETUP DATABASE
+   └─ Buka: http://localhost/phpmyadmin
+   └─ Pilih: SQL → Copy isi absensi_db.sql → Execute
+
+5. BUAT ADMIN ACCOUNT
+   └─ Buka: http://localhost/absensi/setup-admin.php
+   └─ Isi username & password
+   └─ Klik Create
+
+6. LOGIN & GUNAKAN
+   └─ Buka: http://localhost/absensi/
+   └─ Login dengan username & password tadi
+   └─ Sistem ready! ✓
+
+═══════════════════════════════════════════════════════════════════════════════
+⚠️ KONFIGURASI PENTING
+═══════════════════════════════════════════════════════════════════════════════
+
+KAMERA/BROWSER:
+├─ PERTAMA KALI: Browser minta permission "Allow camera access"
+├─ Klik: "Allow" atau "Yes"
+├─ Jika ada blocking: Cek privacy settings browser
+
+FOLDER PERMISSIONS (Linux/Mac):
+├─ chmod 755 uploads/
+├─ chmod 755 config/
+└─ chmod 644 *.php
+
+FILE PERMISSIONS (Windows):
+├─ Klik kanan folder uploads/
+├─ Properties → Security
+├─ Pastikan WRITE permission enabled
+
+═══════════════════════════════════════════════════════════════════════════════
+🐛 COMMON PROBLEMS & SOLUTIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+ERROR: "Connection refused" / "Cannot connect to MySQL"
+SOLUTION:
+├─ Buka XAMPP Control Panel
+├─ Pastikan MySQL status RUNNING (hijau)
+├─ Klik "Start" jika belum running
+└─ Wait 5 detik, refresh browser
+
+ERROR: "Database not found"
+SOLUTION:
+├─ Cek database sudah ter-import via phpMyAdmin
+├─ Cek config/db.php → database name = "absensi_system"
+├─ Jika belum ada, import absensi_db.sql via phpMyAdmin
+
+ERROR: "Kamera tidak bekerja / Black screen"
+SOLUTION:
+├─ Klik "Allow" ketika browser minta permission kamera
+├─ Cek kamera di Device Manager (Windows)
+├─ Test kamera di aplikasi lain (Zoom, Skype)
+├─ Coba browser lain (Chrome recommended)
+
+ERROR: "Foto tidak tersimpan"
+SOLUTION:
+├─ Cek folder uploads/ ada dan bisa write
+├─ Windows: Right-click uploads/ → Properties → Security → Edit
+├─ Linux/Mac: chmod 755 uploads/
+
+ERROR: "Halaman error 500 / blank"
+SOLUTION:
+├─ Cek PHP version di XAMPP (harus 7.4+)
+├─ Buka C:\xampp\apache\logs\error.log untuk lihat detail
+├─ Pastikan semua file PHP ter-ekstrak dengan benar
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 TESTING CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+□ XAMPP installed & running
+□ Apache status: GREEN
+□ MySQL status: GREEN
+□ Bisa akses: http://localhost/phpmyadmin
+□ Database absensi_system sudah ada
+□ File struktur lengkap di C:\xampp\htdocs\absensi\
+□ Admin account sudah dibuat
+□ Bisa login: http://localhost/absensi/
+□ Kamera permission allowed di browser
+□ Bisa ambil foto (auto detect wajah)
+□ Foto tersimpan di folder uploads/
+□ Bisa lihat monitoring/riwayat
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 TEKNOLOGI YANG DIPAKAI
+═══════════════════════════════════════════════════════════════════════════════
+
+BACKEND:
+├─ PHP 7.4+ (Web Framework)
+├─ MySQL 5.7+ (Database)
+└─ Apache 2.4 (Web Server) - via XAMPP
+
+FRONTEND:
+├─ HTML5 (Markup)
+├─ CSS3 (Styling)
+├─ JavaScript (Interactivity & Camera)
+└─ WebRTC API (Camera access)
+
+FEATURES:
+├─ Real-time camera capture
+├─ Face detection (JavaScript based)
+├─ Photo evidence (auto-save)
+├─ Attendance tracking
+├─ Admin monitoring dashboard
+└─ Attendance history
+
+═══════════════════════════════════════════════════════════════════════════════
+💡 TIPS & TRICKS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. MULTIPLE USERS
+   ├─ Setup admin account dulu di /setup-admin.php
+   ├─ Admin bisa add more users via dashboard
+   └─ Each user punya sendiri login
+
+2. BACKUP DATA
+   ├─ Backup database: phpMyAdmin → Export
+   ├─ Backup fotos: Copy folder uploads/ ke lokasi aman
+   └─ Do this WEEKLY for safety
+
+3. NETWORK ACCESS
+   ├─ Akses dari HP: http://[YOUR-PC-IP]:80/absensi/
+   ├─ Cari IP: CMD → ipconfig → IPv4 Address (cth: 192.168.1.5)
+   └─ Pastikan firewall allow akses
+
+4. PERFORMANCE
+   ├─ Untuk 50+ karyawan: OK di localhost
+   ├─ Untuk 100+ karyawan: Pertimbangkan VPS/Server
+   └─ Monitor database size di phpMyAdmin
+
+═══════════════════════════════════════════════════════════════════════════════
+📞 SUPPORT
+═══════════════════════════════════════════════════════════════════════════════
+
+- Dokumentasi lengkap: baca README_SETUP.md
+- API endpoints: lihat folder /api/
+- Proposal & cost details: proposal-sistem-absensi-pengenalan-wajah.md
+- Database schema: absensi_db.sql
+
+═══════════════════════════════════════════════════════════════════════════════
+Last Updated: 2026-06-11
+System Version: 1.0
+Status: READY FOR DEPLOYMENT ✓
+═══════════════════════════════════════════════════════════════════════════════
